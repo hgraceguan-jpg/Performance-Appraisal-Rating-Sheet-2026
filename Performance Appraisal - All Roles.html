@@ -1,0 +1,1757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Performance Appraisal Rating Sheet</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+:root{--red:#CC0000;--red-dark:#A50000;--red-deep:#7A0000;--red-light:#FFF0F0;--red-mid:#FFD6D6;--black:#111111;--charcoal:#1F1F1F;--gray-dark:#3A3A3A;--gray:#6B6B6B;--border:#E2E2E2;--bg:#ECECEC;--white:#fff;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Inter','Segoe UI',sans-serif;background:var(--bg);color:var(--black);font-size:13px;}
+
+/* ── ROLE PICKER ── */
+#role-picker{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 16px;}
+.rp-header{text-align:center;margin-bottom:40px;}
+.rp-header h1{font-size:26px;font-weight:800;color:var(--black);margin-bottom:8px;}
+.rp-header p{font-size:13.5px;color:var(--gray);}
+.rp-cards{display:flex;flex-wrap:wrap;gap:20px;justify-content:center;max-width:860px;}
+.rp-card{background:var(--white);border-radius:10px;border:2px solid var(--border);padding:28px 28px 24px;width:260px;cursor:pointer;transition:border-color .18s,box-shadow .18s,transform .18s;text-align:center;}
+.rp-card:hover{border-color:var(--red);box-shadow:0 8px 28px rgba(204,0,0,.15);transform:translateY(-3px);}
+.rp-card .rp-icon{width:64px;height:64px;background:var(--red);border-radius:12px;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;font-family:'Inter','Segoe UI',sans-serif;font-size:13px;font-weight:800;color:#fff;letter-spacing:-.3px;line-height:1.1;text-align:center;padding:4px;}
+.rp-card .rp-abbr{font-size:22px;font-weight:800;color:var(--black);margin-bottom:4px;}
+.rp-card .rp-title{font-size:12px;color:var(--gray);line-height:1.5;margin-bottom:14px;}
+.rp-card .rp-count{font-size:11px;font-weight:700;background:var(--red-light);color:var(--red);padding:3px 12px;border-radius:20px;display:inline-block;}
+.rp-card .rp-btn{display:block;margin-top:16px;background:var(--red);color:#fff;border:none;border-radius:6px;padding:10px 0;width:100%;font-size:13px;font-weight:700;font-family:inherit;cursor:pointer;transition:background .15s;}
+.rp-card .rp-btn:hover{background:var(--red-dark);}
+
+/* ── HERO ── */
+.hero{background:var(--charcoal);position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;top:0;left:0;width:6px;height:100%;background:var(--red);}
+.hero-inner{max-width:860px;margin:0 auto;padding:32px 32px 28px 48px;position:relative;z-index:1;}
+.hero h1{font-size:24px;font-weight:800;color:#fff;line-height:1.25;margin-bottom:6px;}
+.hero h1 span{color:var(--red);}
+.hero-meta{font-size:12px;color:rgba(255,255,255,.8);margin-bottom:14px;}
+.hero-pills{display:flex;flex-wrap:wrap;gap:8px;}
+.hero-pill{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:rgba(255,255,255,.92);font-size:11px;font-weight:500;padding:4px 12px;border-radius:20px;}
+.hero-change-btn{margin-top:14px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);color:rgba(255,255,255,.85);font-size:11.5px;font-weight:600;padding:6px 14px;border-radius:4px;cursor:pointer;font-family:inherit;transition:background .15s;}
+.hero-change-btn:hover{background:rgba(255,255,255,.2);}
+
+/* ── FORM BODY ── */
+#form-wrap{display:none;}
+.form-body{max-width:860px;margin:0 auto;padding:20px 16px 60px;}
+
+/* ── CARDS ── */
+.card{background:var(--white);border-radius:8px;box-shadow:0 1px 4px rgba(0,0,0,.07),0 4px 16px rgba(0,0,0,.04);margin-bottom:14px;overflow:hidden;}
+.card-header{display:flex;align-items:center;gap:12px;padding:14px 22px;background:#1F1F1F;color:#fff;}
+.card-header .icon{width:32px;height:32px;background:var(--red);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;}
+.card-header h2{font-size:14px;font-weight:700;color:#fff;}
+.card-header .sub{font-size:11.5px;color:#BBBBBB;margin-top:1px;}
+.card-body{padding:20px 22px;}
+
+/* ── FORM FIELDS ── */
+.form-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;}
+@media(max-width:600px){.form-grid{grid-template-columns:1fr 1fr;}}
+.form-group{display:flex;flex-direction:column;gap:5px;}
+.field-label{font-size:11px;font-weight:700;color:var(--gray-dark);text-transform:uppercase;letter-spacing:.6px;}
+.field-label .req{color:var(--red);margin-left:2px;}
+.field-input{border:1.5px solid var(--border);border-radius:6px;padding:8px 12px;font-size:13px;font-family:inherit;color:var(--black);background:#FAFAFA;outline:none;transition:border-color .18s,box-shadow .18s;}
+.field-input:focus{border-color:var(--red);background:#fff;box-shadow:0 0 0 3px rgba(204,0,0,.1);}
+textarea.field-input{resize:vertical;min-height:72px;}
+
+/* ── RATING SCALE ── */
+.scale-list{display:flex;flex-direction:column;gap:8px;}
+.scale-row{display:flex;align-items:center;gap:14px;padding:10px 14px;border-radius:8px;border:1.5px solid transparent;}
+.s0-row{background:#F9F9F9;border-color:#DDD;}.s1-row{background:#FFF0F0;border-color:var(--red-mid);}
+.s2-row{background:#FFF8F7;border-color:#FDDCDC;}.s3-row{background:#F0FFF7;border-color:#B2EAC8;}
+.s4-row{background:#F0FFF7;border-color:#7DDBA4;}
+.scale-badge{width:46px;height:46px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800;flex-shrink:0;}
+.s0-badge{background:#F5F5F5;border:1.5px solid #CCC;color:#888;}
+.s1-badge{background:var(--red);border:1.5px solid var(--red);color:#fff;}
+.s2-badge{background:#FDECEA;border:1.5px solid #F5A8A0;color:var(--red);}
+.s3-badge{background:#D6F5E3;border:1.5px solid #7DDBA4;color:#1A7A3C;}
+.s4-badge{background:#1A7A3C;border:1.5px solid #1A7A3C;color:#fff;}
+.scale-info{flex:1;}.scale-name{font-size:13px;font-weight:700;}
+.s0-name{color:#888;}.s1-name{color:var(--red);}.s2-name{color:#B03030;}.s3-name,.s4-name{color:#1A7A3C;}
+.scale-desc{font-size:11.5px;color:var(--gray);margin-top:2px;line-height:1.5;}
+
+/* ── PART ── */
+.part-banner{background:var(--black);border-radius:6px;padding:12px 18px;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;}
+.part-banner .pb-title{font-size:13px;font-weight:700;color:#fff;}
+.part-banner .pb-weight{font-size:11px;font-weight:700;background:var(--red);color:#fff;padding:3px 12px;border-radius:20px;}
+.phase-table{width:100%;border-collapse:collapse;margin-bottom:18px;font-size:12px;}
+.phase-table th{background:#F4F4F4;text-align:left;padding:7px 12px;font-weight:700;color:var(--gray-dark);border-bottom:2px solid var(--border);}
+.phase-table td{padding:7px 12px;border-bottom:1px solid #F0F0F0;vertical-align:top;}
+.w-badge{display:inline-block;background:var(--black);color:#fff;font-size:10px;font-weight:700;padding:2px 8px;border-radius:10px;}
+.comp-section{margin-bottom:24px;}
+.comp-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;flex-wrap:wrap;gap:6px;padding-bottom:8px;border-bottom:2px solid var(--border);}
+.comp-name{font-size:13px;font-weight:800;color:var(--black);display:flex;align-items:center;gap:8px;}
+.comp-name::before{content:'';display:block;width:4px;height:16px;background:var(--red);border-radius:2px;}
+.comp-weight{font-size:10.5px;font-weight:700;background:var(--black);color:#fff;padding:2px 10px;border-radius:20px;}
+.sub-phase-header{background:#F4F4F4;border-left:3px solid var(--red);padding:6px 12px;margin:12px 0 6px;border-radius:0 4px 4px 0;font-size:11.5px;font-weight:700;color:var(--gray-dark);text-transform:uppercase;letter-spacing:.4px;}
+.divider{border:none;border-top:1px solid var(--border);margin:18px 0;}
+
+/* ── INDICATOR TABLE ── */
+.ind-table-wrap{width:100%;overflow-x:auto;}
+.ind-table{width:100%;border-collapse:collapse;margin-bottom:10px;table-layout:fixed;}
+.ind-table thead th{background:#1F1F1F;color:#fff;padding:7px 10px;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;text-align:left;}
+.ind-table thead th:first-child{width:36px;}
+.ind-table thead th:nth-child(3){width:175px;}
+.ind-table thead th:nth-child(4){width:30%;}
+.ind-table tbody tr{border-bottom:1px solid #F0F0F0;transition:background .12s,border-left .12s;}
+.ind-table tbody tr:hover{background:var(--red-light);}
+.ind-table tbody tr.row-missing{background:#FFF5F5;border-left:3px solid #CC0000;}
+.ind-table tbody tr.row-missing .ind-num{color:#CC0000;}
+.ind-table td{padding:8px 10px;vertical-align:middle;overflow-wrap:break-word;word-break:break-word;}
+.ind-num{font-size:11px;font-weight:800;color:var(--red);white-space:nowrap;}
+.ind-key{font-size:12px;font-weight:700;color:var(--black);}
+.ind-desc{font-size:11.5px;color:var(--gray);line-height:1.5;margin-top:2px;}
+.rating-sel{border:1.5px solid var(--border);border-radius:5px;padding:5px 30px 5px 8px;font-size:12px;font-family:inherit;color:var(--black);background-color:#FAFAFA;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236B6B6B' stroke-width='1.8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 10px center,#FAFAFA;outline:none;cursor:pointer;transition:background-color .15s,border-color .15s,color .15s;width:100%;appearance:none;-webkit-appearance:none;}
+.rating-sel:focus{box-shadow:0 0 0 2px rgba(204,0,0,.1);}
+.rating-sel.sel-na  {background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236B6B6B' stroke-width='1.8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 10px center,#F5F5F5;border-color:#CCC;color:#888;}
+.rating-sel.sel-bad {background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23CC0000' stroke-width='1.8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 10px center,#FDECEA;border-color:#CC0000;color:#A50000;font-weight:700;}
+.rating-sel.sel-good{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%231A7A3C' stroke-width='1.8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 10px center,#D6F5E3;border-color:#1A7A3C;color:#1A5C2E;font-weight:700;}
+.remarks-inp{border:1.5px solid var(--border);border-radius:5px;padding:7px 10px;font-size:12px;font-family:inherit;color:var(--black);background:#FAFAFA;outline:none;width:100%;transition:border-color .15s;min-height:70px;resize:vertical;line-height:1.5;}
+.remarks-inp:focus{border-color:var(--red);box-shadow:0 0 0 2px rgba(204,0,0,.1);}
+
+/* ── SCORE TILES ── */
+.score-bar{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;}
+.score-tile{border-radius:6px;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;}
+.score-tile.t-black{background:#1F1F1F;}.score-tile.t-red{background:var(--red);}
+.st-lbl{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;color:rgba(255,255,255,.9);}
+.st-sub{font-size:10px;color:rgba(255,255,255,.85);margin-top:1px;}
+.st-val{font-size:24px;font-weight:800;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.3);}
+.st-warn{font-size:13px;font-weight:800;color:#fff;}
+.st-warn-sub{font-size:10.5px;color:rgba(255,255,255,.85);margin-top:2px;}
+.score-tile.t-na{background:#F4F4F4!important;border:1.5px solid #DDD;}
+.score-tile.t-na .st-lbl,.score-tile.t-na .st-sub{color:#888;}
+.score-tile.t-na .st-val{color:#3A3A3A;text-shadow:none;}
+
+/* ── PART SUMMARY ── */
+.part-summary{background:var(--black);border-radius:6px;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;margin-top:12px;flex-wrap:wrap;gap:8px;}
+.ps-label{font-size:12px;font-weight:700;color:#BBBBBB;text-transform:uppercase;letter-spacing:.5px;}
+.ps-val{font-size:28px;font-weight:800;color:#fff;}
+.ps-band{font-size:11px;color:rgba(255,255,255,.7);margin-top:2px;}
+
+/* ── OVERALL BANNER ── */
+.overall-banner{border-radius:8px;overflow:hidden;margin-bottom:14px;box-shadow:0 4px 20px rgba(0,0,0,.15);}
+.ob-top{background:var(--black);padding:6px 22px;display:flex;align-items:center;gap:8px;}
+.ob-top .dot{width:6px;height:6px;background:var(--red);border-radius:50%;}
+.ob-top span{font-size:10px;font-weight:700;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:1px;}
+.ob-main{background:var(--red);padding:18px 26px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;}
+.ob-score{font-size:52px;font-weight:800;color:#fff;line-height:1;}
+.ob-band{font-size:18px;font-weight:700;color:rgba(255,255,255,.95);}
+.ob-sub{font-size:11px;color:rgba(255,255,255,.65);margin-top:3px;}
+.ob-breakdown{display:flex;gap:20px;flex-wrap:wrap;}
+.ob-item{text-align:center;}
+.oi-val{font-size:20px;font-weight:800;color:#fff;}
+.oi-lbl{font-size:10px;color:rgba(255,255,255,.7);text-transform:uppercase;letter-spacing:.4px;}
+
+/* ── SIG ── */
+.sig-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;}
+@media(max-width:560px){.sig-grid{grid-template-columns:1fr;}}
+.sig-line{border-bottom:2px solid var(--black);margin:16px 0 6px;}
+.sig-name{width:100%;border:none;border-bottom:1.5px solid var(--border);padding:4px 2px;font-size:13px;font-family:inherit;color:var(--black);background:transparent;outline:none;transition:border-color .18s;}
+.sig-name:focus{border-bottom-color:var(--red);}
+.sig-caption{font-size:10px;color:var(--gray);margin-top:3px;text-transform:uppercase;letter-spacing:.4px;}
+
+/* ── BUTTONS ── */
+.btn-row{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin-top:20px;}
+.btn{display:inline-flex;align-items:center;gap:7px;padding:11px 26px;border-radius:6px;font-size:13px;font-weight:700;font-family:inherit;cursor:pointer;border:none;transition:all .18s;}
+.btn-outline{background:transparent;border:2px solid var(--black);color:var(--black);}
+.btn-outline:hover{background:var(--black);color:#fff;}
+.btn-primary{background:var(--red);color:#fff;box-shadow:0 4px 14px rgba(204,0,0,.3);}
+.btn-primary:hover{background:var(--red-dark);}
+.btn-primary:disabled{opacity:.6;cursor:not-allowed;}
+
+/* ── SUCCESS ── */
+#success-wrap{display:none;text-align:center;padding:60px 24px;}
+.success-icon{width:70px;height:70px;background:var(--red);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;color:#fff;margin:0 auto 18px;box-shadow:0 8px 24px rgba(204,0,0,.3);}
+#success-wrap h2{font-size:20px;font-weight:800;margin-bottom:8px;}
+#success-wrap p{font-size:13px;color:var(--gray);}
+
+/* ── PRINT ── */
+@media print{
+  #role-picker{display:none!important;}
+  .hero,.card-header,.score-tile,.ob-main,.ob-top,.part-summary,.part-banner,.phase-table th,.ind-table thead th{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  .btn-row,.hero-change-btn{display:none!important;}
+  .card{box-shadow:none;border:1px solid #ddd;page-break-inside:avoid;margin-bottom:8px;}
+  .comp-section{page-break-inside:avoid;}
+  .form-body{padding:8px 0;}
+}
+
+/* ══ REDESIGNED ROLE PICKER ══ */
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600;700&display=swap');
+
+#role-picker {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #F7F5F2;
+  position: relative;
+  overflow: hidden;
+  padding: 48px 20px;
+  font-family: 'DM Sans', sans-serif;
+}
+
+/* Subtle geometric background */
+.rp-bg { position: absolute; inset: 0; pointer-events: none; }
+
+
+
+
+
+
+
+.rp-inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 980px;
+}
+
+/* Logo bar */
+.rp-logo-bar {
+  border-bottom: 1px solid rgba(0,0,0,0.1);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 52px;
+  padding-bottom: 24px;
+  
+}
+.rp-logo-img { height: 44px; width: auto; object-fit: contain; flex-shrink: 0; }
+
+.rp-logo-text { display: flex; flex-direction: column; gap: 2px; }
+.rp-co-name { font-size: 13.5px; font-weight: 700; color: #111; letter-spacing: -0.2px; }
+.rp-dept-name { font-size: 11.5px; color: #777; font-weight: 400; }
+
+/* Hero */
+.rp-hero { margin-bottom: 44px; }
+.rp-hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: #CC0000;
+  margin-bottom: 16px;
+}
+.rp-eyebrow-dot {
+  width: 6px; height: 6px;
+  background: #CC0000;
+  border-radius: 50%;
+  display: inline-block;
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.7); }
+}
+.rp-hero-title {
+  font-family: 'DM Serif Display', Georgia, serif;
+  font-size: clamp(36px, 5vw, 54px);
+  font-weight: 400;
+  color: #111;
+  line-height: 1.1;
+  margin: 0 0 16px;
+  letter-spacing: -1px;
+}
+.rp-hero-accent { color: #CC0000; font-style: italic; }
+.rp-hero-sub {
+  font-size: 14px;
+  color: #666;
+  max-width: 520px;
+  line-height: 1.65;
+  font-weight: 400;
+}
+
+
+
+/* Cards grid */
+.rp-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 32px;
+}
+@media (max-width: 700px) { .rp-cards { grid-template-columns: 1fr; } }
+
+.rp-card {
+  background: #fff;
+  border: 1.5px solid #E4E0DA;
+  border-radius: 14px;
+  padding: 24px;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  position: relative;
+  overflow: hidden;
+}
+.rp-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: #E4E0DA;
+  transition: background 0.2s ease;
+}
+.rp-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 40px rgba(0,0,0,0.1);
+  border-color: #CC0000;
+}
+.rp-card:hover::before { background: #CC0000; }
+
+/* Featured card */
+.rp-card-featured {
+  border-color: #CC0000;
+  background: #fff;
+  box-shadow: 0 8px 32px rgba(204,0,0,0.1);
+}
+.rp-card-featured::before { background: #CC0000; }
+
+
+.rp-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+.rp-icon {
+  width: 56px; height: 56px;
+  background: #111;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: -0.3px;
+  line-height: 1.15;
+  text-align: center;
+  flex-shrink: 0;
+  transition: background 0.2s;
+}
+.rp-card:hover .rp-icon,
+.rp-card-featured .rp-icon { background: #CC0000; }
+
+.rp-card-meta { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+.rp-ind-badge {
+  font-size: 10.5px;
+  font-weight: 700;
+  background: #F2EEE9;
+  color: #555;
+  padding: 3px 10px;
+  border-radius: 20px;
+}
+
+
+.rp-card-body { flex: 1; }
+.rp-card-title {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #111;
+  margin-bottom: 8px;
+  line-height: 1.3;
+  letter-spacing: -0.2px;
+}
+.rp-card-desc {
+  font-size: 12px;
+  color: #888;
+  line-height: 1.6;
+}
+
+.rp-card-footer { display: flex; flex-direction: column; gap: 12px; }
+.rp-parts-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.rp-part-chip {
+  font-size: 10px;
+  font-weight: 600;
+  color: #888;
+  background: #F5F3F0;
+  padding: 3px 8px;
+  border-radius: 4px;
+  letter-spacing: 0.2px;
+}
+
+.rp-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  background: #111;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 11px 16px;
+  font-size: 12.5px;
+  font-weight: 700;
+  font-family: 'DM Sans', sans-serif;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+  letter-spacing: 0.1px;
+}
+.rp-btn:hover { background: #CC0000; }
+.rp-card-featured .rp-btn { background: #CC0000; }
+.rp-card-featured .rp-btn:hover { background: #A50000; }
+
+/* Footer note */
+.rp-footer-note {
+  border-top: 1px solid rgba(0,0,0,0.07);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  color: #AAA;
+  
+  padding-top: 20px;
+}
+
+/* Staggered fade-in on load */
+.rp-logo-bar  {
+  border-bottom: 1px solid rgba(0,0,0,0.1); animation: fadeUp 0.5s ease both; animation-delay: 0.05s; }
+.rp-hero      { animation: fadeUp 0.5s ease both; animation-delay: 0.15s; }
+.rp-section-label { animation: fadeUp 0.4s ease both; animation-delay: 0.25s; }
+.rp-cards     { animation: fadeUp 0.5s ease both; animation-delay: 0.3s; }
+.rp-footer-note {
+  border-top: 1px solid rgba(0,0,0,0.07); animation: fadeUp 0.4s ease both; animation-delay: 0.45s; }
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+
+/* ── Sr. BAC card distinction ── */
+.rp-card-senior .rp-icon { background: #1F1F1F; position: relative; }
+.rp-card-senior:hover .rp-icon { background: #CC0000; }
+.rp-card-senior .rp-card-title::before {
+  content: 'Senior Level';
+  display: block;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: #888;
+  margin-bottom: 3px;
+}
+
+/* ── Progress bar ── */
+#progress-bar-wrap {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: #1F1F1F;
+  padding: 10px 24px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+#progress-bar-inner {
+  flex: 1;
+  height: 6px;
+  background: rgba(255,255,255,0.12);
+  border-radius: 99px;
+  overflow: hidden;
+}
+#progress-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: #CC0000;
+  border-radius: 99px;
+  transition: width 0.3s ease, background 0.3s ease;
+}
+#progress-bar-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: rgba(255,255,255,0.7);
+  white-space: nowrap;
+  min-width: 120px;
+  text-align: right;
+}
+
+/* ── Success screen upgrades ── */
+#suc-ref-wrap {
+  margin: 24px auto 0;
+  background: #F7F5F2;
+  border: 1.5px solid #E4E0DA;
+  border-radius: 10px;
+  padding: 18px 24px;
+  max-width: 380px;
+  text-align: center;
+}
+.suc-ref-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #999;
+  margin-bottom: 8px;
+}
+.suc-ref-code {
+  font-family: 'Courier New', monospace;
+  font-size: 22px;
+  font-weight: 800;
+  color: #CC0000;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+}
+.suc-ref-note {
+  font-size: 11px;
+  color: #AAA;
+  line-height: 1.5;
+}
+#suc-meta {
+  margin: 16px auto 0;
+  max-width: 380px;
+  text-align: left;
+}
+.suc-meta-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  padding: 6px 0;
+  border-bottom: 1px solid #F0F0F0;
+  gap: 16px;
+}
+.suc-meta-row span:first-child { color: #999; font-weight: 600; white-space: nowrap; }
+.suc-meta-row span:last-child { color: #333; text-align: right; }
+
+/* ── Toast ── */
+#icc-toast {
+  position: fixed;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: #1F1F1F;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 12px 24px;
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  z-index: 9999;
+  white-space: nowrap;
+}
+#icc-toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+
+.rp-logo-divider { width: 1px; height: 36px; background: rgba(0,0,0,0.15); flex-shrink: 0; }
+
+/* Section divider */
+.rp-section-label {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 28px;
+}
+.rp-section-line { flex: 1; height: 1px; background: rgba(0,0,0,0.1); }
+.rp-section-text {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: #999;
+  white-space: nowrap;
+}
+
+
+    /* ══ TEAM CARDS ══ */
+    .team-cards{display:grid;grid-template-columns:1fr 1fr;gap:20px;width:100%;max-width:780px;margin:0 auto;}
+    @media(max-width:640px){.team-cards{grid-template-columns:1fr;}}
+    .team-card{position:relative;display:flex;flex-direction:column;background:#fff;border:2px solid #EBEBEB;border-radius:16px;padding:28px 26px 24px;cursor:pointer;transition:border-color .2s,box-shadow .2s,transform .18s;overflow:hidden;}
+    .team-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:#EBEBEB;transition:background .2s;}
+    .team-card-active::before{background:#CC0000;}
+    .team-card-active:hover{border-color:#CC0000;box-shadow:0 8px 32px rgba(204,0,0,.15);transform:translateY(-3px);}
+    .team-card-active:hover .team-card-arrow{transform:translateX(5px);}
+    .team-card-soon{opacity:.55;cursor:not-allowed;}
+    .team-card-left{margin-bottom:18px;}
+    .team-card-icon{width:52px;height:52px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;letter-spacing:.5px;text-align:center;line-height:1.2;}
+    .tc-red{background:#CC0000;color:#fff;box-shadow:0 4px 12px rgba(204,0,0,.3);}
+    .tc-gray{background:#E8E8E8;color:#AAA;}
+    .team-card-body{flex:1;margin-bottom:20px;}
+    .team-card-name{font-size:17px;font-weight:800;color:#1F1F1F;margin-bottom:6px;line-height:1.3;}
+    .team-card-desc{font-size:12.5px;color:#777;line-height:1.6;margin-bottom:14px;}
+    .team-card-meta{display:flex;flex-wrap:wrap;gap:6px;}
+    .tc-badge{font-size:10.5px;font-weight:700;padding:3px 10px;border-radius:20px;}
+    .tc-badge-active{background:#FFF0F0;color:#CC0000;}
+    .tc-badge-soon{background:#F2F2F2;color:#BBB;}
+    .tc-info{font-size:11px;font-weight:600;color:#BBB;background:#F7F7F7;padding:3px 10px;border-radius:20px;}
+    .team-card-footer{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:18px;border-top:1px solid #F0F0F0;}
+    .tc-roles{font-size:11.5px;font-weight:600;color:#999;}
+    .team-card-arrow{color:#CC0000;transition:transform .18s;}
+    .tc-arrow-soon{color:#DDD;}
+    .tc-start-btn{display:inline-flex;align-items:center;gap:6px;background:#CC0000;color:#fff;font-size:12px;font-weight:700;padding:7px 16px;border-radius:6px;border:none;font-family:inherit;cursor:pointer;transition:background .15s;}
+    .tc-start-btn:hover{background:#A50000;}
+    .tc-disabled-btn{display:inline-flex;align-items:center;gap:6px;background:#F0F0F0;color:#BBB;font-size:12px;font-weight:700;padding:7px 16px;border-radius:6px;border:none;font-family:inherit;cursor:not-allowed;}
+    /* ══ BACK BUTTON ══ */
+    .rp-back-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;width:100%;max-width:920px;}
+    .rp-back-btn{display:inline-flex;align-items:center;gap:7px;background:transparent;border:1.5px solid #DDD;color:#555;font-size:12.5px;font-weight:600;font-family:inherit;padding:7px 16px;border-radius:6px;cursor:pointer;transition:border-color .15s,color .15s,background .15s;}
+    .rp-back-btn:hover{border-color:#CC0000;color:#CC0000;background:#FFF0F0;}
+    .rp-breadcrumb{font-size:12px;color:#AAA;}
+    /* ══ FADE ══ */
+    .rp-fade-in{animation:rpFade .25s ease both;}
+    @keyframes rpFade{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+</style>
+</head>
+<body>
+
+<!-- ══ ROLE PICKER ══ -->
+<div id="role-picker">
+
+  <!-- Background geometric shapes -->
+  <div class="rp-bg">
+  </div>
+
+  <div class="rp-inner">
+
+    <!-- Top logo bar -->
+    <div class="rp-logo-bar">
+      <img src="data:image/png;base64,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" alt="Infosoft Consulting Corporation" class="rp-logo-img"/>
+      <div class="rp-logo-divider"></div>
+      <div class="rp-logo-text">
+        <span class="rp-co-name">Infosoft Consulting Corporation</span>
+        <span class="rp-dept-name">Learning &amp; Organizational Development Department</span>
+      </div>
+    </div>
+
+    <!-- Hero headline -->
+    <div class="rp-hero">
+      <div class="rp-hero-eyebrow">
+        <span class="rp-eyebrow-dot"></span>
+        Semi-Annual Performance Review
+      </div>
+      <h1 class="rp-hero-title">Performance<br/><span class="rp-hero-accent">Appraisal</span> Rating Sheet</h1>
+      <p class="rp-hero-sub">Select your team to begin the evaluation. All responses are confidential.</p>
+    </div>
+
+    <!-- ══ LEVEL 1: TEAM PICKER ══ -->
+    <div id="team-picker-level">
+      <div class="rp-section-label">
+        <span class="rp-section-line"></span>
+        <span class="rp-section-text">Choose Your Team</span>
+        <span class="rp-section-line"></span>
+      </div>
+      <div class="team-cards">
+
+        <div class="team-card team-card-active" onclick="showRoles('impl')">
+          <div class="team-card-left">
+            <div class="team-card-icon tc-red">IT</div>
+          </div>
+          <div class="team-card-body">
+            <div class="team-card-name">Implementation Team</div>
+            <div class="team-card-desc">ERP implementation roles covering project analysis, design, deployment, and go-live support.</div>
+            <div class="team-card-meta">
+              <span class="tc-badge tc-badge-active">3 Roles Active</span>
+              <span class="tc-sep">·</span>
+              <span class="tc-info">74–88 Indicators</span>
+            </div>
+          </div>
+          <div class="team-card-arrow">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </div>
+        </div>
+
+        <div class="team-card team-card-soon" onclick="showRoles('pdt')">
+          <div class="team-card-left">
+            <div class="team-card-icon tc-gray">PDT</div>
+          </div>
+          <div class="team-card-body">
+            <div class="team-card-name">Product Development Team</div>
+            <div class="team-card-desc">Design and engineering roles covering solution architecture, development, and quality assurance.</div>
+            <div class="team-card-meta">
+              <span class="tc-badge tc-badge-soon">Coming Soon</span>
+              <span class="tc-sep">·</span>
+              <span class="tc-info">3 Roles</span>
+            </div>
+          </div>
+          <div class="team-card-arrow tc-arrow-soon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ══ LEVEL 2: ROLE PICKER ══ -->
+    <div id="role-picker-level" style="display:none;">
+      <div class="rp-back-row">
+        <button class="rp-back-btn" onclick="showTeams()">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+          Back to Teams
+        </button>
+        <div class="rp-breadcrumb" id="rp-breadcrumb">— / Choose Role</div>
+      </div>
+
+      <div class="rp-section-label">
+        <span class="rp-section-line"></span>
+        <span class="rp-section-text" id="role-section-label">Select a Role</span>
+        <span class="rp-section-line"></span>
+      </div>
+
+      <!-- Implementation Team roles -->
+      <div id="roles-impl" class="rp-cards" style="display:none;">
+        <div class="rp-card" onclick="startForm('BAA')">
+          <div class="rp-card-top"><div class="rp-icon">BAA</div><div class="rp-card-meta"><span class="rp-ind-badge">74 Indicators</span></div></div>
+          <div class="rp-card-body"><div class="rp-card-title">Business Application Associate</div><div class="rp-card-desc">Entry-level evaluation covering core ERP knowledge, foundational skills, and professional attitudes.</div></div>
+          <div class="rp-card-footer">
+            <div class="rp-parts-row"><span class="rp-part-chip">Part I — Core 30%</span><span class="rp-part-chip">Part II — Functional 70%</span></div>
+            <button class="rp-btn" onclick="event.stopPropagation();startForm('BAA')">Begin Evaluation <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+          </div>
+        </div>
+        <div class="rp-card" onclick="startForm('BAC')">
+          <div class="rp-card-top"><div class="rp-icon">BAC</div><div class="rp-card-meta"><span class="rp-ind-badge">88 Indicators</span></div></div>
+          <div class="rp-card-body"><div class="rp-card-title">Business Application Consultant</div><div class="rp-card-desc">Mid-level evaluation assessing full project lifecycle competency from analysis through go-live support.</div></div>
+          <div class="rp-card-footer">
+            <div class="rp-parts-row"><span class="rp-part-chip">Part I — Core 30%</span><span class="rp-part-chip">Part II — Functional 70%</span></div>
+            <button class="rp-btn" onclick="event.stopPropagation();startForm('BAC')">Begin Evaluation <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+          </div>
+        </div>
+        <div class="rp-card rp-card-senior" onclick="startForm('SRBAC')">
+          <div class="rp-card-top"><div class="rp-icon">Sr.<br/>BAC</div><div class="rp-card-meta"><span class="rp-ind-badge">88 Indicators</span></div></div>
+          <div class="rp-card-body"><div class="rp-card-title">Senior Business Application Consultant</div><div class="rp-card-desc">Senior-level evaluation with emphasis on leadership, mentoring, and strategic client engagement.</div></div>
+          <div class="rp-card-footer">
+            <div class="rp-parts-row"><span class="rp-part-chip">Part I — Core 30%</span><span class="rp-part-chip">Part II — Functional 70%</span></div>
+            <button class="rp-btn" onclick="event.stopPropagation();startForm('SRBAC')">Begin Evaluation <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product Development Team roles (coming soon) -->
+      <div id="roles-pdt" class="rp-cards rp-cards-soon" style="display:none;">
+        <div class="rp-card rp-card-soon">
+          <div class="rp-card-top"><div class="rp-icon rp-icon-soon">BAD</div><div class="rp-card-meta"><span class="rp-soon-badge">Coming Soon</span></div></div>
+          <div class="rp-card-body"><div class="rp-card-title">Business Application Designer</div><div class="rp-card-desc">Evaluation for designers covering solution design, UX processes, and technical specification competencies.</div></div>
+          <div class="rp-card-footer"><div class="rp-parts-row"><span class="rp-part-chip rp-part-chip-soon">Indicators TBD</span></div><button class="rp-btn rp-btn-soon" disabled>Unavailable</button></div>
+        </div>
+        <div class="rp-card rp-card-soon">
+          <div class="rp-card-top"><div class="rp-icon rp-icon-soon">DEV</div><div class="rp-card-meta"><span class="rp-soon-badge">Coming Soon</span></div></div>
+          <div class="rp-card-body"><div class="rp-card-title">Software Developer</div><div class="rp-card-desc">Evaluation for developers covering coding standards, technical delivery, and engineering competencies.</div></div>
+          <div class="rp-card-footer"><div class="rp-parts-row"><span class="rp-part-chip rp-part-chip-soon">Indicators TBD</span></div><button class="rp-btn rp-btn-soon" disabled>Unavailable</button></div>
+        </div>
+        <div class="rp-card rp-card-soon">
+          <div class="rp-card-top"><div class="rp-icon rp-icon-soon">QA</div><div class="rp-card-meta"><span class="rp-soon-badge">Coming Soon</span></div></div>
+          <div class="rp-card-body"><div class="rp-card-title">Quality Assurance Tester</div><div class="rp-card-desc">Evaluation for QA testers covering testing methodology, defect management, and quality assurance.</div></div>
+          <div class="rp-card-footer"><div class="rp-parts-row"><span class="rp-part-chip rp-part-chip-soon">Indicators TBD</span></div><button class="rp-btn rp-btn-soon" disabled>Unavailable</button></div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Footer note -->
+    <div class="rp-footer-note">
+      <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      This form is confidential. Responses are submitted securely and used for internal HR purposes only.
+    </div>
+
+  </div><!-- /rp-inner -->
+</div><!-- /role-picker -->
+
+<!-- ══ FORM WRAP ══ -->
+<div id="form-wrap">
+  <!-- Hero injected by JS -->
+  <!-- Progress bar -->
+  <div id="progress-bar-wrap" style="display:none;">
+    <div id="progress-bar-inner">
+      <div id="progress-bar-fill"></div>
+    </div>
+    <div id="progress-bar-label">0 / 0 rated</div>
+  </div>
+  <div class="form-body">
+  <form id="appraisalForm" novalidate>
+
+    <!-- ── Employee Info ── -->
+    <div class="card">
+      <div class="card-header"><div class="icon">👤</div><div><h2>Employee Information</h2><div class="sub">Fill in all details before proceeding</div></div></div>
+      <div class="card-body">
+        <div class="form-grid">
+          <div class="form-group"><label class="field-label">Employee Name <span class="req">*</span></label><input class="field-input" type="text" id="empName" placeholder="e.g. Juan R. Dela Cruz" required/></div>
+          <div class="form-group"><label class="field-label">Appraisal Period <span class="req">*</span></label><select class="field-input" id="appraisalPeriod" required>
+            <option value="">— Select Period —</option>
+            <option value="H1 2026">H1 2026 (January – June)</option>
+            <option value="H2 2026">H2 2026 (July – December)</option>
+            <option value="H1 2027">H1 2027 (January – June)</option>
+            <option value="H2 2027">H2 2027 (July – December)</option>
+          </select></div>
+          <div class="form-group"><label class="field-label">Position <span class="req">*</span></label><input class="field-input" type="text" id="position" required/></div>
+          <div class="form-group"><label class="field-label">ID Number <span class="req">*</span></label><input class="field-input" type="text" id="idNumber" placeholder="Employee ID" required/></div>
+          <div class="form-group"><label class="field-label">Department <span class="req">*</span></label><input class="field-input" type="text" id="department" required/></div>
+          <div class="form-group"><label class="field-label">Job Level <span class="req">*</span></label><input class="field-input" type="text" id="jobLevel" placeholder="e.g. Rank-and-file" required/></div>
+          <div class="form-group"><label class="field-label">Division / BU <span class="req">*</span></label><input class="field-input" type="text" id="division" placeholder="e.g. BU - LuzViMin" required/></div>
+          <div class="form-group"><label class="field-label">Date Hired <span class="req">*</span></label><input class="field-input" type="date" id="dateHired" required/></div>
+        </div>
+        <div class="form-group" style="margin-top:14px;">
+          <label class="field-label">Project Involvement &amp; Assignments <span class="req">*</span></label>
+          <textarea class="field-input" id="projectInvolvement" placeholder="List all projects, assignments, or engagements used as basis for this evaluation…" required></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Rating Scale ── -->
+    <div class="card">
+      <div class="card-header"><div class="icon">📊</div><div><h2>Rating Scale Guide</h2><div class="sub">Use this scale for all indicators — highest to lowest</div></div></div>
+      <div class="card-body">
+        <div class="scale-list">
+          <div class="scale-row s4-row"><div class="scale-badge s4-badge">4</div><div class="scale-info"><div class="scale-name s4-name">Advanced</div><div class="scale-desc">Exceeds requirements. A high performer who consistently goes beyond what is expected.</div></div></div>
+          <div class="scale-row s3-row"><div class="scale-badge s3-badge">3</div><div class="scale-info"><div class="scale-name s3-name">Proficient</div><div class="scale-desc">Fully competent. Delivers quality work consistently and meets all role expectations.</div></div></div>
+          <div class="scale-row s2-row"><div class="scale-badge s2-badge">2</div><div class="scale-info"><div class="scale-name s2-name">Developing</div><div class="scale-desc">Meets some but not all requirements. Performance is below expectations and requires improvement.</div></div></div>
+          <div class="scale-row s1-row"><div class="scale-badge s1-badge">1</div><div class="scale-info"><div class="scale-name s1-name">Novice</div><div class="scale-desc">Does not meet minimum requirements. Significant development needed in this area.</div></div></div>
+          <div class="scale-row s0-row"><div class="scale-badge s0-badge">0</div><div class="scale-info"><div class="scale-name s0-name">Not Applicable</div><div class="scale-desc">Not required for current role or experience level. Will not be counted in the total rating.</div></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Competency sections (injected by JS) ── -->
+    <div id="competency-sections"></div>
+
+    <!-- ── Overall score ── -->
+    <div class="overall-banner">
+      <div class="ob-top"><div class="dot"></div><span>Overall Evaluation Score</span></div>
+      <div class="ob-main" id="ob-main">
+        <div>
+          <div class="ob-band" id="ob-band">Complete all indicators to see score</div>
+          <div class="ob-sub">Part I Core (×30%) + Part II Functional (×70%)</div>
+        </div>
+        <div style="display:flex;align-items:flex-end;gap:28px;flex-wrap:wrap;">
+          <div class="ob-breakdown">
+            <div style="display:flex;flex-direction:column;align-items:center;"><div class="oi-val" id="ob-core">—</div><div class="oi-lbl">Core ×30%</div></div>
+            <div style="font-size:24px;color:rgba(255,255,255,.5);font-weight:300;margin:0 6px 0;">+</div>
+            <div style="display:flex;flex-direction:column;align-items:center;"><div class="oi-val" id="ob-func">—</div><div class="oi-lbl">Functional ×70%</div></div>
+          </div>
+          <div class="ob-score" id="ob-total">—</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Acknowledgment ── -->
+    <div class="card">
+      <div class="card-header"><div class="icon">✍️</div><div><h2>Acknowledgment &amp; Signatures</h2><div class="sub">By signing, all parties confirm they have reviewed and discussed this evaluation</div></div></div>
+      <div class="card-body">
+        <div class="sig-grid" style="grid-template-columns:1fr 1fr;">
+          <div><label class="field-label">Evaluated Employee <span class="req">*</span></label><div class="sig-line"></div><input type="text" class="sig-name" id="sigEmployee" placeholder="Full name" required/><div class="sig-caption">Employee Being Appraised</div></div>
+          <div><label class="field-label">Evaluator / Rater <span class="req">*</span></label><div class="sig-line"></div><input type="text" class="sig-name" id="sigSupervisor" placeholder="Full name" required/><div class="sig-caption">Evaluator / Rater</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button type="button" class="btn btn-outline" onclick="saveDraft()">
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+        Save Draft
+      </button>
+      <button type="button" class="btn btn-outline" onclick="savePDF()">
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+        Save as PDF
+      </button>
+      <button type="submit" class="btn btn-primary" id="submitBtn">Submit Appraisal
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </button>
+    </div>
+
+  </form>
+  <div id="success-wrap">
+    <div class="success-icon">✓</div>
+    <h2 id="suc-title">Appraisal Submitted!</h2>
+    <p>The evaluation has been saved to Google Sheets.</p>
+    <div id="suc-ref-wrap">
+      <div class="suc-ref-label">Reference Number</div>
+      <div id="suc-ref-code" class="suc-ref-code">—</div>
+      <div class="suc-ref-note">Please save or screenshot this reference number for your records.</div>
+    </div>
+    <div id="suc-meta"></div>
+  </div>
+  </div><!-- /form-body -->
+</div><!-- /form-wrap -->
+
+<script>
+const APPS_SCRIPT_URL='https://script.google.com/macros/s/AKfycbyb9-1wfFfRvyBgpwzXKGgu5v1LdPkFSJL-t_f1rj8lefhzUYGOdFJadbG4x_LEKXjxKA/exec';
+let CURRENT_ROLE=null;
+let ALL_IDS=[];
+
+const ROLES = {
+  BAA: {
+  label:'Business Application Associate', abbr:'BAA',
+  p1:{
+    a:{name:'A. Knowledge Competencies',weight:0.40,just:'Foundation for Technical Excellence',items:[
+    ['ERP Mastery','Masters Acumatica ERP configurations, features, and processes (Distribution Edition and industry-specific modules) and understands their business impact.'],
+    ['Customization Assessment','Distinguishes between standard ERP features and requirements needing customization.'],
+    ['Testing Standards','Knows quality assurance standards and batch processing procedures for ERP implementations, specifically for final testing.'],
+    ['Regulatory Compliance','Understands industry-specific regulations, compliance requirements (tax regulations), and business processes across client industries.'],
+    ['KPI Analysis','Knows financial and operational KPIs that drive business decisions and how ERP systems impact these metrics.'],
+    ['Organizational Change','Understands change management frameworks, learning methods, and organizational behavior concepts.'],
+    ['Professional Development','Maintains current knowledge of technology trends, emerging tools, and industry best practices through continuous professional development.']
+  ]},
+    b:{name:'B. Skill Competencies',weight:0.35,just:'Behavioral Capabilities Beyond Technical Execution',items:[
+    ['Analytical Thinking','Applies design thinking and problem-solving methodologies to develop scalable, sustainable solutions.'],
+    ['Deadline Management','Manages multiple deliverables while meeting critical deadlines (billing cycles, period-end closes, internal and external client commitments).'],
+    ['Data Storytelling','Uses data visualization and business storytelling to make complex information actionable for decision-makers.'],
+    ['Upward & Cross-Functional Communication','Manages upward communication effectively, keeping leadership informed and communicating across departments to ensure alignment on deliverables.'],
+    ['Organizational Awareness','Recognizes and responds to verbal and non-verbal unofficial employee information exchange, team dynamics, and organizational politics appropriately.'],
+    ['Conflict Resolution','Manages conflict constructively while maintaining professional relationships.'],
+    ['Team Development','Coaches and mentors team members to develop bench strength and support readiness programs.'],
+    ['Strategic Networking','Builds strategic internal and external networks to accelerate problem resolution and identify opportunities.'],
+    ['System Documentation','Documents system dependencies, integration points, and technical constraints for future reference.'],
+    ['Documentation Creation','Creates comprehensive documentation including technical specifications, process workflows, and user guides with required approvals.'],
+    ['Training Delivery','Delivers comprehensive training on system functionality tailored to user roles and responsibilities.']
+  ]},
+    c:{name:'C. Attitude Competencies',weight:0.25,just:'Mindset and Character Traits',items:[
+    ['Ethical Integrity','Maintains professional integrity even when facing pressure without compromising quality or ethical standards.'],
+    ['Personal Accountability','Demonstrates accountability by owning decisions, learning from setbacks, and implementing corrective measures.'],
+    ['Growth Mindset','Embraces growth mindset by treating challenges as learning opportunities rather than obstacles.'],
+    ['Intellectual Curiosity','Shows intellectual curiosity by questioning assumptions and exploring innovative approaches.'],
+    ['Professional Resilience','Demonstrates resilience by recovering quickly from setbacks while maintaining positive attitude and focus.'],
+    ['Change Adaptability','Shows adaptability when facing changing priorities, methodologies, or client requirements.'],
+    ['Pragmatic Optimism','Maintains solution-oriented optimism while acknowledging realistic constraints.'],
+    ['Stakeholder Empathy','Shows empathy by understanding and valuing the perspectives of internal and external stakeholders.'],
+    ['Professional Patience','Exhibits patience when addressing repetitive inquiries, varying learning speeds, or challenging interpersonal dynamics.'],
+    ['Harmonious Relationships','Recognizes team contributions and fosters positive working relationships.']
+  ]}
+  },
+  p2:{
+    a:{name:'A. Project Analysis Phase',weight:0.20,just:'Foundation for project success',subs:[
+      {name:'A1. Solution Walk-Through & Presentation',items:[
+    ['Clear Presentation','Deliver clear, step-by-step solution presentations that clients can follow and understand.'],
+    ['Product Knowledge','Answer client questions accurately using solid product knowledge.'],
+    ['Professional Response','Respond professionally even when facing difficult questions or challenging situations.'],
+    ['Visual Design','Create visually appealing presentation material that effectively communicates complex solutions.'],
+    ['Audience Adaptation','Present confidently to diverse audiences (technical and non-technical).'],
+    ['Meeting Documentation','Document complete Meeting Minutes including all discussions, decisions, and action items with clear ownership and deadlines.']
+  ]},
+      {name:'A2. Business Process Review — Client Interviews',items:[
+    ['Process Discovery','Assist in extracting and understanding client\'s current processes through effective questioning and active listening.'],
+    ['Issue Escalation','Escalate issues promptly when they exceed your authority or expertise.'],
+    ['Relationship Building','Build and maintain strong relationships with client stakeholders.']
+  ]},
+      {name:'A3. BPR & Customization Documentation',items:[
+    ['Clear Documentation','Write clear BPR documents following company best practices and templates.'],
+    ['Specification Writing','Write accurate customization specifications that developers can implement without clarification.'],
+    ['Visual Documentation','Edit UI screenshots and visuals for documentation purposes.'],
+    ['Process Visualization','Design process flowcharts and illustrations that accurately represent recommended workflows.'],
+    ['Sign-Off Management','Obtain client sign-offs on all required documents within project timelines.']
+  ]}
+    ]},
+    b:{name:'B. Design Phase',weight:0.25,just:'Critical for solution quality',subs:[
+      {name:'B1. Technical Design & Specification',items:[
+    ['Process Validation','Validate process-efficiency through simulation in Acumatica environment.'],
+    ['Development Collaboration','Collaborate with development teams to ensure best practices are followed.'],
+    ['Business Justification','Articulate business use cases for all proposed customizations.'],
+    ['No-Code Development','Execute no-code customizations independently when applicable.'],
+    ['Scenario Planning','Anticipate \'what-if\' scenarios and edge cases in design phase.']
+  ]}
+    ]},
+    c:{name:'C. Development Phase',weight:0.05,just:'Technical execution',subs:[
+      {name:'C1. Development Support & Quality Assurance',items:[
+    ['System Testing','Test and validate system behaviors against design specifications and scenarios.'],
+    ['Issue Documentation','Create detailed CMS issue records with reproducible steps, videos, and screenshots.'],
+    ['QA Collaboration','Collaborate with QA testers to ensure comprehensive test coverage.'],
+    ['Process Improvement','Identify process improvement opportunities during development phase.']
+  ]}
+    ]},
+    d:{name:'D. Deployment Phase',weight:0.30,just:'Direct client impact',subs:[
+      {name:'D1. System Deployment & Training',items:[
+    ['System Configuration','Configure system preferences accurately based on client requirements.'],
+    ['Data Validation','Validate all masterfiles against approved templates and standards.'],
+    ['Data Migration','Execute data migration processes ensuring data integrity and completeness.'],
+    ['E2E Testing','Perform comprehensive end-to-end testing including all business scenarios.'],
+    ['Performance Testing','Conduct system stress testing to validate performance under load.'],
+    ['Training Delivery','Deliver effective core team training adapted to audience skill levels.'],
+    ['Status Reporting','Deliver weekly CMS status reports to clients.'],
+    ['Communication Adaptation','Adjust communication style to match client\'s technical understanding.'],
+    ['Knowledge Validation','Validate knowledge transfer through practical examinations and assessments.'],
+    ['Issue Identification','Identify and document bugs and setup issues for resolution.'],
+    ['Report Generation','Prepare analytical reports that provide actionable insights.'],
+    ['Meeting Leadership','Command professional attention during training and meetings.'],
+    ['Document Management','Secure all sign-off documents before go-live.'],
+    ['Solution Verification','Ensure deployed solutions work as designed and meet requirements.']
+  ]}
+    ]},
+    e:{name:'E. Operations Phase',weight:0.20,just:'Go-live success',subs:[
+      {name:'E1. Go-Live Support',items:[
+    ['System Monitoring','Monitor system logs proactively and provide immediate resolutions.'],
+    ['Issue Logging','Document all issues in CMS with complete details for future reference.'],
+    ['Status Updates','Update customers proactively on issue status and resolution progress.'],
+    ['Work Prioritization','Prioritize work based on business impact and urgency matrix.'],
+    ['Stress Management','Handle stressful situations with patience and professionalism.'],
+    ['Schedule Flexibility','Work extended hours when required during critical go-live periods.'],
+    ['Vendor Escalation','Identify issues requiring vendor support and create support cases.'],
+    ['Support Communication','Communicate with Acumatica support effectively via cases and chat.'],
+    ['Project Closure','Obtain project completion documents on time and within budget.']
+  ]}
+    ]}
+  }
+},
+  BAC: {
+  label:'Business Application Consultant', abbr:'BAC',
+  p1:{
+    a:{name:'A. Knowledge Competencies',weight:0.40,just:'Foundation for Technical Excellence',items:[
+    ['ERP Mastery','Masters Acumatica ERP configurations, features, and processes (Distribution Edition and industry-specific modules) and understands their business impact.'],
+    ['Customization Assessment','Distinguishes between standard ERP features and requirements needing customization.'],
+    ['Testing Standards','Knows quality assurance standards and batch processing procedures for ERP implementations, specifically for final testing.'],
+    ['Regulatory Compliance','Understands industry-specific regulations, compliance requirements (tax regulations), and business processes across client industries.'],
+    ['KPI Analysis','Knows financial and operational KPIs that drive business decisions and how ERP systems impact these metrics.'],
+    ['Organizational Change','Understands change management frameworks, learning methods, and organizational behavior concepts.'],
+    ['Professional Development','Maintains current knowledge of technology trends, emerging tools, and industry best practices through continuous professional development.']
+  ]},
+    b:{name:'B. Skill Competencies',weight:0.35,just:'Behavioral Capabilities Beyond Technical Execution',items:[
+    ['Analytical Thinking','Applies design thinking and problem-solving methodologies to develop scalable, sustainable solutions.'],
+    ['Deadline Management','Manages multiple deliverables while meeting critical deadlines (billing cycles, period-end closes, internal and external client commitments).'],
+    ['Data Storytelling','Uses data visualization and business storytelling to make complex information actionable for decision-makers.'],
+    ['Upward & Cross-Functional Communication','Manages upward communication effectively, keeping leadership informed and communicating across departments to ensure alignment on deliverables.'],
+    ['Organizational Awareness','Recognizes and responds to verbal and non-verbal unofficial employee information exchange, team dynamics, and organizational politics appropriately.'],
+    ['Cultural Intelligence','Demonstrates cultural awareness when working with global teams and international clients.'],
+    ['Stakeholder Negotiation','Negotiates effectively with stakeholders to achieve mutually beneficial outcomes when facing competing priorities.'],
+    ['Conflict Resolution','Manages conflict constructively while maintaining professional relationships.'],
+    ['Team Development','Coaches and mentors team members to develop bench strength and support readiness programs.'],
+    ['Strategic Networking','Builds strategic internal and external networks to accelerate problem resolution and identify opportunities.'],
+    ['System Documentation','Documents system dependencies, integration points, and technical constraints for future reference.'],
+    ['Documentation Creation','Creates comprehensive documentation including technical specifications, process workflows, and user guides with required approvals.'],
+    ['Training Delivery','Delivers comprehensive training on system functionality tailored to user roles and responsibilities.']
+  ]},
+    c:{name:'C. Attitude Competencies',weight:0.25,just:'Mindset and Character Traits',items:[
+    ['Ethical Integrity','Maintains professional integrity even when facing pressure without compromising quality or ethical standards.'],
+    ['Personal Accountability','Demonstrates accountability by owning decisions, learning from setbacks, and implementing corrective measures.'],
+    ['Growth Mindset','Embraces growth mindset by treating challenges as learning opportunities rather than obstacles.'],
+    ['Intellectual Curiosity','Shows intellectual curiosity by questioning assumptions and exploring innovative approaches.'],
+    ['Professional Resilience','Demonstrates resilience by recovering quickly from setbacks while maintaining positive attitude and focus.'],
+    ['Change Adaptability','Shows adaptability when facing changing priorities, methodologies, or client requirements.'],
+    ['Pragmatic Optimism','Maintains solution-oriented optimism while acknowledging realistic constraints.'],
+    ['Stakeholder Empathy','Shows empathy by understanding and valuing the perspectives of internal and external stakeholders.'],
+    ['Professional Patience','Exhibits patience when addressing repetitive inquiries, varying learning speeds, or challenging interpersonal dynamics.'],
+    ['Harmonious Relationships','Recognizes team contributions and fosters positive working relationships.']
+  ]}
+  },
+  p2:{
+    a:{name:'A. Project Analysis Phase',weight:0.20,just:'Foundation for project success',subs:[
+      {name:'A1. Solution Walk-Through & Presentation',items:[
+    ['Clear Presentation','Deliver clear, step-by-step solution presentations that clients can follow and understand.'],
+    ['Product Knowledge','Answer client questions accurately using solid product knowledge.'],
+    ['Professional Response','Respond professionally even when facing difficult questions or challenging situations.'],
+    ['Visual Design','Create visually appealing presentation material that effectively communicates complex solutions.'],
+    ['Audience Adaptation','Present confidently to diverse audiences (technical and non-technical).'],
+    ['Meeting Documentation','Document complete Meeting Minutes including all discussions, decisions, and action items with clear ownership and deadlines.']
+  ]},
+      {name:'A2. Business Process Review — Client Interviews',items:[
+    ['Process Discovery','Extract and understand client\'s current processes through effective questioning and active listening.'],
+    ['Gap Analysis','Identify process gaps and determine whether it\'s a workaround or customization.'],
+    ['Solution Alignment','Explain how our product aligns with client processes using relevant examples.'],
+    ['Scope Control','Control project scope professionally by redirecting out-of-scope requests without damaging relationships.'],
+    ['Meeting Facilitation','Lead and facilitate discussions keeping all participants engaged and on-track.'],
+    ['Document Analysis','Process and analyze client documents (procedures, forms, policies) to extract requirements.'],
+    ['Workaround Design','Propose practical workarounds for identified gaps with realistic timelines.'],
+    ['Solution Advocacy','Persuade clients to adopt recommended solutions using business case and benefits realization.'],
+    ['Change Integration','Interpret and incorporate process changes based on client feedback.'],
+    ['Issue Escalation','Escalate issues promptly when they exceed your authority or expertise.'],
+    ['Relationship Building','Build and maintain strong relationships with client stakeholders.']
+  ]},
+      {name:'A3. BPR & Customization Documentation',items:[
+    ['Clear Documentation','Write clear BPR documents following company best practices and templates.'],
+    ['Specification Writing','Write accurate customization specifications that developers can implement without clarification.'],
+    ['Visual Documentation','Edit UI screenshots and visuals for documentation purposes.'],
+    ['Document Interpretation','Interpret third-party documents (e.g., check writer specifications) accurately.'],
+    ['Process Visualization','Design process flowcharts and illustrations that accurately represent recommended workflows.'],
+    ['BPR Presentation','Present BPR documents effectively and facilitate productive discussion sessions.'],
+    ['Sign-Off Management','Obtain client sign-offs on all required documents within project timelines.']
+  ]}
+    ]},
+    b:{name:'B. Design Phase',weight:0.25,just:'Critical for solution quality',subs:[
+      {name:'B1. Technical Design & Specification',items:[
+    ['Script Maintenance','Update test scripts to match current Acumatica version requirements.'],
+    ['Process Validation','Validate process-efficiency through simulation in Acumatica environment.'],
+    ['Development Collaboration','Collaborate with development teams to ensure best practices are followed.'],
+    ['Business Justification','Articulate business use cases for all proposed customizations.'],
+    ['No-Code Development','Execute no-code customizations independently when applicable.'],
+    ['Scenario Planning','Anticipate \'what-if\' scenarios and edge cases in design phase.']
+  ]}
+    ]},
+    c:{name:'C. Development Phase',weight:0.05,just:'Technical execution',subs:[
+      {name:'C1. Development Support & Quality Assurance',items:[
+    ['System Testing','Test and validate system behaviors against design specifications and scenarios.'],
+    ['Issue Documentation','Create detailed CMS issue records with reproducible steps, videos, and screenshots.'],
+    ['QA Collaboration','Collaborate with QA testers to ensure comprehensive test coverage.'],
+    ['Process Improvement','Identify process improvement opportunities during development phase.']
+  ]}
+    ]},
+    d:{name:'D. Deployment Phase',weight:0.30,just:'Direct client impact',subs:[
+      {name:'D1. System Deployment & Training',items:[
+    ['System Configuration','Configure system preferences accurately based on client requirements.'],
+    ['Data Validation','Validate all masterfiles against approved templates and standards.'],
+    ['Data Migration','Execute data migration processes ensuring data integrity and completeness.'],
+    ['E2E Testing','Perform comprehensive end-to-end testing including all business scenarios.'],
+    ['Performance Testing','Conduct system stress testing to validate performance under load.'],
+    ['Training Delivery','Deliver effective core team training adapted to audience skill levels.'],
+    ['Status Reporting','Deliver weekly CMS status reports to clients.'],
+    ['Communication Adaptation','Adjust communication style to match client\'s technical understanding.'],
+    ['Knowledge Validation','Validate knowledge transfer through practical examinations and assessments.'],
+    ['Issue Identification','Identify and document bugs and setup issues for resolution.'],
+    ['Report Generation','Prepare analytical reports that provide actionable insights.'],
+    ['Meeting Leadership','Command professional attention during training and meetings.'],
+    ['Document Management','Secure all sign-off documents before go-live.'],
+    ['Readiness Submission','Submit go-live readiness requirements on schedule.'],
+    ['Solution Verification','Ensure deployed solutions work as designed and meet requirements.']
+  ]}
+    ]},
+    e:{name:'E. Operations Phase',weight:0.20,just:'Go-live success',subs:[
+      {name:'E1. Go-Live Support',items:[
+    ['System Monitoring','Monitor system logs proactively and provide immediate resolutions.'],
+    ['Issue Logging','Document all issues in CMS with complete details for future reference.'],
+    ['Status Updates','Update customers proactively on issue status and resolution progress.'],
+    ['Work Prioritization','Prioritize work based on business impact and urgency matrix.'],
+    ['Stress Management','Handle stressful situations with patience and professionalism.'],
+    ['Schedule Flexibility','Work extended hours when required during critical go-live periods.'],
+    ['Vendor Escalation','Identify issues requiring vendor support and create support cases.'],
+    ['Support Communication','Communicate with Acumatica support effectively via cases and chat.'],
+    ['Project Closure','Obtain project completion documents on time and within budget.']
+  ]}
+    ]}
+  }
+},
+  SRBAC: {
+  label:'Senior Business Application Consultant', abbr:'Sr. BAC',
+  p1:{
+    a:{name:'A. Knowledge Competencies',weight:0.40,just:'Foundation for Technical Excellence',items:[
+    ['ERP Mastery','Masters Acumatica ERP configurations, features, and processes (Distribution Edition and industry-specific modules) and understands their business impact.'],
+    ['Customization Assessment','Distinguishes between standard ERP features and requirements needing customization.'],
+    ['Testing Standards','Knows quality assurance standards and batch processing procedures for ERP implementations, specifically for final testing.'],
+    ['Regulatory Compliance','Understands industry-specific regulations, compliance requirements (tax regulations), and business processes across client industries.'],
+    ['KPI Analysis','Knows financial and operational KPIs that drive business decisions and how ERP systems impact these metrics.'],
+    ['Organizational Change','Understands change management frameworks, learning methods, and organizational behavior concepts.'],
+    ['Professional Development','Maintains current knowledge of technology trends, emerging tools, and industry best practices through continuous professional development.']
+  ]},
+    b:{name:'B. Skill Competencies',weight:0.35,just:'Behavioral Capabilities Beyond Technical Execution',items:[
+    ['Analytical Thinking','Applies design thinking and problem-solving methodologies to develop scalable, sustainable solutions.'],
+    ['Deadline Management','Manages multiple deliverables while meeting critical deadlines (billing cycles, period-end closes, internal and external client commitments).'],
+    ['Data Storytelling','Uses data visualization and business storytelling to make complex information actionable for decision-makers.'],
+    ['Upward & Cross-Functional Communication','Manages upward communication effectively, keeping leadership informed and communicating across departments to ensure alignment on deliverables.'],
+    ['Organizational Awareness','Recognizes and responds to verbal and non-verbal unofficial employee information exchange, team dynamics, and organizational politics appropriately.'],
+    ['Cultural Intelligence','Demonstrates cultural awareness when working with global teams and international clients.'],
+    ['Stakeholder Negotiation','Negotiates effectively with stakeholders to achieve mutually beneficial outcomes when facing competing priorities.'],
+    ['Conflict Resolution','Manages conflict constructively while maintaining professional relationships.'],
+    ['Team Development','Coaches and mentors team members to develop bench strength and support readiness programs.'],
+    ['Strategic Networking','Builds strategic internal and external networks to accelerate problem resolution and identify opportunities.'],
+    ['System Documentation','Documents system dependencies, integration points, and technical constraints for future reference.'],
+    ['Documentation Creation','Creates comprehensive documentation including technical specifications, process workflows, and user guides with required approvals.'],
+    ['Training Delivery','Delivers comprehensive training on system functionality tailored to user roles and responsibilities.']
+  ]},
+    c:{name:'C. Attitude Competencies',weight:0.25,just:'Mindset and Character Traits',items:[
+    ['Ethical Integrity','Maintains professional integrity even when facing pressure without compromising quality or ethical standards.'],
+    ['Personal Accountability','Demonstrates accountability by owning decisions, learning from setbacks, and implementing corrective measures.'],
+    ['Growth Mindset','Embraces growth mindset by treating challenges as learning opportunities rather than obstacles.'],
+    ['Intellectual Curiosity','Shows intellectual curiosity by questioning assumptions and exploring innovative approaches.'],
+    ['Professional Resilience','Demonstrates resilience by recovering quickly from setbacks while maintaining positive attitude and focus.'],
+    ['Change Adaptability','Shows adaptability when facing changing priorities, methodologies, or client requirements.'],
+    ['Pragmatic Optimism','Maintains solution-oriented optimism while acknowledging realistic constraints.'],
+    ['Stakeholder Empathy','Shows empathy by understanding and valuing the perspectives of internal and external stakeholders.'],
+    ['Professional Patience','Exhibits patience when addressing repetitive inquiries, varying learning speeds, or challenging interpersonal dynamics.'],
+    ['Harmonious Relationships','Recognizes team contributions and fosters positive working relationships.']
+  ]}
+  },
+  p2:{
+    a:{name:'A. Project Analysis Phase',weight:0.20,just:'Foundation for project success',subs:[
+      {name:'A1. Solution Walk-Through & Presentation',items:[
+    ['Clear Presentation','Deliver clear, step-by-step solution presentations that clients can follow and understand.'],
+    ['Product Knowledge','Answer client questions accurately using solid product knowledge.'],
+    ['Professional Response','Respond professionally even when facing difficult questions or challenging situations.'],
+    ['Visual Design','Create visually appealing presentation material that effectively communicates complex solutions.'],
+    ['Audience Adaptation','Present confidently to diverse audiences (technical and non-technical).'],
+    ['Meeting Documentation','Document complete Meeting Minutes including all discussions, decisions, and action items with clear ownership and deadlines.']
+  ]},
+      {name:'A2. Business Process Review — Client Interviews',items:[
+    ['Process Discovery','Extract and understand client\'s current processes through effective questioning and active listening.'],
+    ['Gap Analysis','Identify process gaps and determine whether it\'s a workaround or customization.'],
+    ['Solution Alignment','Explain how our product aligns with client processes using relevant examples.'],
+    ['Scope Control','Control project scope professionally by redirecting out-of-scope requests without damaging relationships.'],
+    ['Meeting Facilitation','Lead and facilitate discussions keeping all participants engaged and on-track.'],
+    ['Document Analysis','Process and analyze client documents (procedures, forms, policies) to extract requirements.'],
+    ['Workaround Design','Propose practical workarounds for identified gaps with realistic timelines.'],
+    ['Solution Advocacy','Persuade clients to adopt recommended solutions using business case and benefits realization.'],
+    ['Change Integration','Interpret and incorporate process changes based on client feedback.'],
+    ['Issue Escalation','Escalate issues promptly when they exceed your authority or expertise.'],
+    ['Relationship Building','Build and maintain strong relationships with client stakeholders.']
+  ]},
+      {name:'A3. BPR & Customization Documentation',items:[
+    ['Clear Documentation','Write clear BPR documents following company best practices and templates.'],
+    ['Specification Writing','Write accurate customization specifications that developers can implement without clarification.'],
+    ['Visual Documentation','Edit UI screenshots and visuals for documentation purposes.'],
+    ['Document Interpretation','Interpret third-party documents (e.g., check writer specifications) accurately.'],
+    ['Process Visualization','Design process flowcharts and illustrations that accurately represent recommended workflows.'],
+    ['BPR Presentation','Present BPR documents effectively and facilitate productive discussion sessions.'],
+    ['Sign-Off Management','Obtain client sign-offs on all required documents within project timelines.']
+  ]}
+    ]},
+    b:{name:'B. Design Phase',weight:0.25,just:'Critical for solution quality',subs:[
+      {name:'B1. Technical Design & Specification',items:[
+    ['Script Maintenance','Update test scripts to match current Acumatica version requirements.'],
+    ['Process Validation','Validate process-efficiency through simulation in Acumatica environment.'],
+    ['Development Collaboration','Collaborate with development teams to ensure best practices are followed.'],
+    ['Business Justification','Articulate business use cases for all proposed customizations.'],
+    ['No-Code Development','Execute no-code customizations independently when applicable.'],
+    ['Scenario Planning','Anticipate \'what-if\' scenarios and edge cases in design phase.']
+  ]}
+    ]},
+    c:{name:'C. Development Phase',weight:0.05,just:'Technical execution',subs:[
+      {name:'C1. Development Support & Quality Assurance',items:[
+    ['System Testing','Test and validate system behaviors against design specifications and scenarios.'],
+    ['Issue Documentation','Create detailed CMS issue records with reproducible steps, videos, and screenshots.'],
+    ['QA Collaboration','Collaborate with QA testers to ensure comprehensive test coverage.'],
+    ['Process Improvement','Identify process improvement opportunities during development phase.']
+  ]}
+    ]},
+    d:{name:'D. Deployment Phase',weight:0.30,just:'Direct client impact',subs:[
+      {name:'D1. System Deployment & Training',items:[
+    ['System Configuration','Configure system preferences accurately based on client requirements.'],
+    ['Data Validation','Validate all masterfiles against approved templates and standards.'],
+    ['Data Migration','Execute data migration processes ensuring data integrity and completeness.'],
+    ['E2E Testing','Perform comprehensive end-to-end testing including all business scenarios.'],
+    ['Performance Testing','Conduct system stress testing to validate performance under load.'],
+    ['Training Delivery','Deliver effective core team training adapted to audience skill levels.'],
+    ['Status Reporting','Deliver weekly CMS status reports to clients.'],
+    ['Communication Adaptation','Adjust communication style to match client\'s technical understanding.'],
+    ['Knowledge Validation','Validate knowledge transfer through practical examinations and assessments.'],
+    ['Issue Identification','Identify and document bugs and setup issues for resolution.'],
+    ['Report Generation','Prepare analytical reports that provide actionable insights.'],
+    ['Meeting Leadership','Command professional attention during training and meetings.'],
+    ['Document Management','Secure all sign-off documents before go-live.'],
+    ['Readiness Submission','Submit go-live readiness requirements on schedule.'],
+    ['Solution Verification','Ensure deployed solutions work as designed and meet requirements.']
+  ]}
+    ]},
+    e:{name:'E. Operations Phase',weight:0.20,just:'Go-live success',subs:[
+      {name:'E1. Go-Live Support',items:[
+    ['System Monitoring','Monitor system logs proactively and provide immediate resolutions.'],
+    ['Issue Logging','Document all issues in CMS with complete details for future reference.'],
+    ['Status Updates','Update customers proactively on issue status and resolution progress.'],
+    ['Work Prioritization','Prioritize work based on business impact and urgency matrix.'],
+    ['Stress Management','Handle stressful situations with patience and professionalism.'],
+    ['Schedule Flexibility','Work extended hours when required during critical go-live periods.'],
+    ['Vendor Escalation','Identify issues requiring vendor support and create support cases.'],
+    ['Support Communication','Communicate with Acumatica support effectively via cases and chat.'],
+    ['Project Closure','Obtain project completion documents on time and within budget.']
+  ]}
+    ]}
+  }
+}
+};
+
+// ── Two-level navigation ──
+function showTeams(){
+  document.getElementById('team-picker-level').style.display='block';
+  document.getElementById('role-picker-level').style.display='none';
+}
+function showRoles(teamId){
+  document.getElementById('team-picker-level').style.display='none';
+  const lvl=document.getElementById('role-picker-level');
+  lvl.style.display='block';
+  lvl.classList.add('rp-fade-in');
+  // Hide all role grids, show the right one
+  ['impl','pdt'].forEach(t=>{
+    const el=document.getElementById('roles-'+t);
+    if(el)el.style.display=(t===teamId)?'grid':'none';
+  });
+  const names={impl:'Implementation Team',dd:'Product Development Team'};
+  document.getElementById('rp-breadcrumb').innerHTML=(names[teamId]||teamId)+' / Choose Role';
+  document.getElementById('role-section-label').textContent=names[teamId]+' — Select a Role';
+}
+
+// ── Role picker → form ──
+function startForm(roleKey){
+  CURRENT_ROLE=roleKey;
+  const role=ROLES[roleKey];
+  // Build hero
+  const heroHTML=`<div class="hero"><div class="hero-inner">    <h1>Performance <span>Appraisal</span> Rating Sheet</h1>
+    <p class="hero-meta">Infosoft Consulting Corporation &nbsp;·&nbsp; Confidential &nbsp;·&nbsp; Role: ${role.label} (${role.abbr})</p>
+    <div class="hero-pills">
+      <span class="hero-pill">Part I: Core Competencies (30%)</span>
+      <span class="hero-pill">Part II: Functional Competencies (70%)</span>
+      <span class="hero-pill">Rating Scale: 0–4</span>
+    </div>
+    <button class="hero-change-btn" onclick="changeRole()">← Change Role</button>
+  </div></div>`;
+  document.getElementById('form-wrap').insertAdjacentHTML('afterbegin',heroHTML);
+
+  // Pre-fill position
+  document.getElementById('position').placeholder=role.label;
+
+  // Build competency sections
+  buildCompetencies(role);
+
+  // Load any saved draft
+  loadDraft(roleKey);
+  // Show form, hide picker
+  document.getElementById('role-picker').style.display='none';
+  document.getElementById('form-wrap').style.display='block';
+  document.getElementById('progress-bar-wrap').style.display='flex';
+  document.getElementById('empName').addEventListener('input',function(){
+    document.getElementById('sigEmployee').value=this.value;
+  });
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function changeRole(){
+  // Reset form
+  document.getElementById('appraisalForm').reset();
+  document.getElementById('competency-sections').innerHTML='';
+  const hero=document.getElementById('form-wrap').querySelector('.hero');
+  if(hero)hero.remove();
+  ALL_IDS=[];
+  CURRENT_ROLE=null;
+  document.getElementById('form-wrap').style.display='none';
+  document.getElementById('progress-bar-wrap').style.display='none';
+  document.getElementById('role-picker').style.display='flex';
+  showTeams();
+  document.getElementById('success-wrap').style.display='none';
+  document.getElementById('appraisalForm').style.display='block';
+  // Reset scores
+  ['ob-band','ob-core','ob-func','ob-total'].forEach(id=>{
+    const el=document.getElementById(id);
+    if(el)el.textContent=id==='ob-band'?'Complete all indicators to see score':'—';
+  });
+  document.getElementById('ob-main').style.background='var(--red)';
+  window.scrollTo({top:0});
+}
+
+// ── Build indicator select ──
+function selHTML(id){
+  return `<select class="rating-sel" id="${id}" onchange="updateScores();styleSelect(this)">
+    <option value="">— Rate —</option>
+    <option value="4">4 — Advanced</option>
+    <option value="3">3 — Proficient</option>
+    <option value="2">2 — Developing</option>
+    <option value="1">1 — Novice</option>
+    <option value="0">0 — N/A</option>
+  </select>`;
+}
+
+function buildTable(groupId,items){
+  let rows='';
+  items.forEach(([key,desc],i)=>{
+    const id=`${groupId}_${i+1}`;
+    ALL_IDS.push(id);
+    const numStr=String(i+1).padStart(2,'0');
+    rows+=`<tr><td class="ind-num">${numStr}</td>
+      <td><div class="ind-key">${key}</div><div class="ind-desc">${desc}</div></td>
+      <td>${selHTML(id)}</td>
+      <td><textarea class="remarks-inp" id="r_${id}" placeholder="Required remarks…"></textarea></td>
+    </tr>`;
+  });
+  return `<div class="ind-table-wrap"><table class="ind-table">
+    <thead><tr><th width="36">#</th><th>Indicator</th><th width="145">Rating</th><th>Remarks (required)</th></tr></thead>
+    <tbody>${rows}</tbody>
+  </table></div>`;
+}
+
+function scoreBarHTML(avgId,actId,subId,tileId,weight){
+  return `<div class="score-bar">
+    <div class="score-tile t-black"><div><div class="st-lbl">Total Rating</div><div class="st-sub" id="${subId}">not yet rated</div></div><div class="st-val" id="${avgId}">—</div></div>
+    <div class="score-tile t-red" id="${tileId}"><div><div class="st-lbl">Actual Rating</div><div class="st-sub">× ${Math.round(weight*100)}%</div></div><div class="st-val" id="${actId}">—</div></div>
+  </div>`;
+}
+
+function buildCompetencies(role){
+  const sec=document.getElementById('competency-sections');
+  let html='';
+
+  // ── PART I ──
+  html+=`<div class="card">
+  <div class="card-header"><div class="icon">🧠</div><div><h2>Part I — Core Competencies</h2><div class="sub">30% of Overall Evaluation</div></div></div>
+  <div class="card-body">
+    <div class="part-banner"><span class="pb-title">Phase Weight Distribution</span><span class="pb-weight">Total Weight: 100% within Part I</span></div>
+    <table class="phase-table"><thead><tr><th>Phase</th><th>Weight</th><th>Business Justification</th></tr></thead><tbody>
+      <tr><td>A. Knowledge Competencies</td><td><span class="w-badge">40%</span></td><td>${role.p1.a.just}</td></tr>
+      <tr><td>B. Skill Competencies</td><td><span class="w-badge">35%</span></td><td>${role.p1.b.just}</td></tr>
+      <tr><td>C. Attitude Competencies</td><td><span class="w-badge">25%</span></td><td>${role.p1.c.just}</td></tr>
+    </tbody></table>`;
+
+  ['a','b','c'].forEach(g=>{
+    const grp=role.p1[g];
+    const pre=`p1_${g}`;
+    html+=`<div class="comp-section">
+      <div class="comp-header"><div class="comp-name">${grp.name}</div><div class="comp-weight">Weight: ${Math.round(grp.weight*100)}%</div></div>
+      <div class="sub-phase-header">${grp.just}</div>
+      ${buildTable(pre,grp.items)}
+      ${scoreBarHTML(`sc-${pre}-avg`,`sc-${pre}-act`,`sub-${pre}`,`at-${pre}`,grp.weight)}
+    </div>`;
+    if(g!=='c')html+=`<hr class="divider"/>`;
+  });
+
+  html+=`<div class="part-summary" id="ps-p1">
+    <div><div class="ps-label">Part I — Core Competencies Summary</div><div class="ps-band" id="p1-band">Rate all indicators to compute</div></div>
+    <div class="ps-val" id="p1-score">—</div>
+  </div></div></div>`;
+
+  // ── PART II ──
+  html+=`<div class="card">
+  <div class="card-header"><div class="icon">⚙️</div><div><h2>Part II — Functional Competencies</h2><div class="sub">70% of Overall Evaluation</div></div></div>
+  <div class="card-body">
+    <div class="part-banner"><span class="pb-title">Phase Weight Distribution</span><span class="pb-weight">Total Weight: 100% within Part II</span></div>
+    <table class="phase-table"><thead><tr><th>Phase</th><th>Weight</th><th>Business Justification</th></tr></thead><tbody>
+      <tr><td>A. Project Analysis</td><td><span class="w-badge">20%</span></td><td>${role.p2.a.just}</td></tr>
+      <tr><td>B. Design Phase</td><td><span class="w-badge">25%</span></td><td>${role.p2.b.just}</td></tr>
+      <tr><td>C. Development Phase</td><td><span class="w-badge">5%</span></td><td>${role.p2.c.just}</td></tr>
+      <tr><td>D. Deployment Phase</td><td><span class="w-badge">30%</span></td><td>${role.p2.d.just}</td></tr>
+      <tr><td>E. Operations Phase</td><td><span class="w-badge">20%</span></td><td>${role.p2.e.just}</td></tr>
+    </tbody></table>`;
+
+  const phases=['a','b','c','d','e'];
+  phases.forEach((g,gi)=>{
+    const grp=role.p2[g];
+    const pre=`p2_${g}`;
+    html+=`<div class="comp-section">
+      <div class="comp-header"><div class="comp-name">${grp.name}</div><div class="comp-weight">Weight: ${Math.round(grp.weight*100)}%</div></div>`;
+    let subIdx=0;
+    grp.subs.forEach(sub=>{
+      // Build sub-table rows manually with flat index to avoid ID collisions
+      let rows='';
+      sub.items.forEach(([key,desc])=>{
+        subIdx++;
+        const id=`${pre}_${subIdx}`;
+        ALL_IDS.push(id);
+        const numStr=String(subIdx).padStart(2,'0');
+        rows+=`<tr><td class="ind-num">${numStr}</td>
+          <td><div class="ind-key">${key}</div><div class="ind-desc">${desc}</div></td>
+          <td>${selHTML(id)}</td>
+          <td><textarea class="remarks-inp" id="r_${id}" placeholder="Required remarks…"></textarea></td>
+        </tr>`;
+      });
+      html+=`<div class="sub-phase-header">${sub.name}</div>
+        <div class="ind-table-wrap"><table class="ind-table">
+          <thead><tr><th width="36">#</th><th>Indicator</th><th width="175">Rating</th><th>Remarks (required)</th></tr></thead>
+          <tbody>${rows}</tbody>
+        </table></div>`;
+    });
+    html+=scoreBarHTML(`sc-${pre}-avg`,`sc-${pre}-act`,`sub-${pre}`,`at-${pre}`,grp.weight);
+    html+=`</div>`;
+    if(gi<phases.length-1)html+=`<hr class="divider"/>`;
+  });
+
+  html+=`<div class="part-summary" id="ps-p2">
+    <div><div class="ps-label">Part II — Functional Competencies Summary</div><div class="ps-band" id="p2-band">Rate all indicators to compute</div></div>
+    <div class="ps-val" id="p2-score">—</div>
+  </div></div></div>`;
+
+  sec.innerHTML=html;
+}
+
+// ── Scoring ──
+function styleSelect(sel){
+  const v = sel.value;
+  sel.classList.remove('sel-na','sel-bad','sel-good');
+  if(v===''  )return;                        // no rating — stay neutral
+  if(v==='0' )sel.classList.add('sel-na');   // N/A — neutral
+  else if(parseFloat(v)<=2)sel.classList.add('sel-bad');  // 1–2 — red
+  else        sel.classList.add('sel-good'); // 3–4 — green
+}
+function getVal(id){const v=document.getElementById(id);return v&&v.value!==''?parseFloat(v.value):null;}
+
+function getGroupIds(prefix){
+  return ALL_IDS.filter(id=>id.startsWith(prefix+'_'));
+}
+
+function calcGroup(ids){
+  const vals=ids.map(id=>getVal(id));
+  const anyRated=vals.some(v=>v!==null);
+  if(!anyRated)return null;
+  const ratedAll=vals.filter(v=>v!==null);
+  const ratedNonNA=ratedAll.filter(v=>v>0);
+  const avg=ratedNonNA.length===0?0:ratedNonNA.reduce((a,b)=>a+b,0)/ratedNonNA.length;
+  const missing=ids.length-ratedAll.length;
+  return{avg,counted:ratedNonNA.length,ratedCount:ratedAll.length,total:ids.length,missing,complete:missing===0};
+}
+
+function band(s){
+  if(s>=4)return'Advanced';if(s>=3)return'Proficient';
+  if(s>=2)return'Developing';if(s>=1)return'Novice';return'Not Applicable';
+}
+function bandColor(s){
+  if(s===0)return null;           // all N/A → neutral white
+  if(s>=3)return'#1A7A3C';       // 3–4 (Proficient/Advanced) → green
+  if(s>=2)return'#CC0000';       // 2–2.99 (Developing) → red
+  if(s>=1)return'#A50000';       // 1–1.99 (Novice) → darker red
+  return null;
+}
+function recolor(id,score){
+  const el=document.getElementById(id);if(!el)return;
+  const color=bandColor(score);
+  if(color===null){
+    el.style.background='';
+    el.classList.add('t-na');
+  }else{
+    el.style.background=color;
+    el.classList.remove('t-na');
+  }
+}
+
+function highlightMissing(ids){
+  ids.forEach(id=>{
+    const sel=document.getElementById(id);if(!sel)return;
+    const row=sel.closest('tr');if(!row)return;
+    row.classList.toggle('row-missing',sel.value==='');
+  });
+}
+
+function setTile(avgId,actId,subId,result,weight,tileId){
+  const sub=document.getElementById(subId);
+  const actEl=document.getElementById(actId);
+  const tile=tileId?document.getElementById(tileId):null;
+  if(!sub||!actEl)return;
+  if(result===null){
+    document.getElementById(avgId).textContent='—';
+    actEl.textContent='—';
+    sub.textContent='not yet rated';
+    if(tile){tile.style.background='#CC0000';tile.classList.remove('t-warn','t-na');}
+  }else if(!result.complete){
+    document.getElementById(avgId).textContent=result.avg>0?result.avg.toFixed(2):'—';
+    actEl.innerHTML=`<span class="st-warn">⚠ ${result.missing} missing</span><div class="st-warn-sub">Rate all to compute</div>`;
+    sub.textContent=`${result.counted} of ${result.total} rated so far`;
+    if(tile){tile.style.background='#7A0000';tile.classList.add('t-warn');tile.classList.remove('t-na');}
+  }else{
+    document.getElementById(avgId).textContent=result.avg.toFixed(2);
+    actEl.textContent=(result.avg*weight).toFixed(2);
+    sub.textContent=`${result.counted} of ${result.total} counted`;
+    if(tile){tile.classList.remove('t-warn');recolor(tileId,result.avg);}
+    // If all N/A, darken the actual val text so it reads on white bg
+    if(result.avg===0){actEl.style.color='#888';}else{actEl.style.color='';}
+  }
+}
+
+function updateScores(){
+  if(!CURRENT_ROLE)return;
+  const role=ROLES[CURRENT_ROLE];
+
+  // Part I
+  const p1Groups={a:0.40,b:0.35,c:0.25};
+  const p1Results={};
+  Object.entries(p1Groups).forEach(([g,w])=>{
+    const ids=getGroupIds(`p1_${g}`);
+    highlightMissing(ids);
+    const res=calcGroup(ids);
+    p1Results[g]=res;
+    setTile(`sc-p1_${g}-avg`,`sc-p1_${g}-act`,`sub-p1_${g}`,res,w,`at-p1_${g}`);
+  });
+  const p1done=Object.values(p1Results).every(r=>r&&r.complete);
+  if(p1done){
+    const s=p1Results.a.avg*0.40+p1Results.b.avg*0.35+p1Results.c.avg*0.25;
+    document.getElementById('p1-score').textContent=s.toFixed(2);
+    document.getElementById('p1-band').textContent=band(s);
+    window._p1Score=s;
+  }else{
+    document.getElementById('p1-score').textContent='—';
+    document.getElementById('p1-band').textContent='Rate all indicators to compute';
+    window._p1Score=null;
+  }
+
+  // Part II
+  const p2Groups={a:0.20,b:0.25,c:0.05,d:0.30,e:0.20};
+  const p2Results={};
+  Object.entries(p2Groups).forEach(([g,w])=>{
+    const ids=getGroupIds(`p2_${g}`);
+    highlightMissing(ids);
+    const res=calcGroup(ids);
+    p2Results[g]=res;
+    setTile(`sc-p2_${g}-avg`,`sc-p2_${g}-act`,`sub-p2_${g}`,res,w,`at-p2_${g}`);
+  });
+  const p2done=Object.values(p2Results).every(r=>r&&r.complete);
+  if(p2done){
+    const s=p2Results.a.avg*0.20+p2Results.b.avg*0.25+p2Results.c.avg*0.05+p2Results.d.avg*0.30+p2Results.e.avg*0.20;
+    document.getElementById('p2-score').textContent=s.toFixed(2);
+    document.getElementById('p2-band').textContent=band(s);
+    window._p2Score=s;
+  }else{
+    document.getElementById('p2-score').textContent='—';
+    document.getElementById('p2-band').textContent='Rate all indicators to compute';
+    window._p2Score=null;
+  }
+
+  // Overall
+  if(window._p1Score!==null&&window._p2Score!==null){
+    const core=window._p1Score*0.30;
+    const func=window._p2Score*0.70;
+    const total=core+func;
+    document.getElementById('ob-core').textContent=core.toFixed(2);
+    document.getElementById('ob-func').textContent=func.toFixed(2);
+    document.getElementById('ob-total').textContent=total.toFixed(2);
+    document.getElementById('ob-band').textContent=band(total);
+    document.getElementById('ob-main').style.background=bandColor(total);
+  }else{
+    document.getElementById('ob-core').textContent='—';
+    document.getElementById('ob-func').textContent='—';
+    document.getElementById('ob-total').textContent='—';
+    document.getElementById('ob-band').textContent='Complete all indicators to see score';
+    document.getElementById('ob-main').style.background='var(--red)';
+  }
+  updateProgress();
+}
+
+// ── PDF ──
+function savePDF(){
+  const orig=document.title;
+  const n=document.getElementById('empName').value.trim();
+  const role=CURRENT_ROLE?ROLES[CURRENT_ROLE].abbr:'';
+  document.title=n?`Performance Appraisal - ${n} (${role})`:'Performance Appraisal';
+  window.print();document.title=orig;
+}
+
+// ── Submit ──
+document.getElementById('appraisalForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  const reqFields=[
+    {id:'empName',label:'Employee Name'},{id:'appraisalPeriod',label:'Appraisal Period'},
+    {id:'position',label:'Position'},{id:'idNumber',label:'ID Number'},
+    {id:'department',label:'Department'},{id:'jobLevel',label:'Job Level'},
+    {id:'division',label:'Division / BU'},{id:'dateHired',label:'Date Hired'},
+    {id:'projectInvolvement',label:'Project Involvement'},
+    {id:'sigSupervisor',label:'Immediate Supervisor'}
+  ];
+  for(const f of reqFields){
+    const el=document.getElementById(f.id);
+    if(!el||!el.value.trim()){
+      if(el){el.focus();el.style.borderColor='#CC0000';el.style.boxShadow='0 0 0 3px rgba(204,0,0,.15)';}
+      alert('Please fill in: '+f.label);return;
+    }
+    el.style.borderColor='';el.style.boxShadow='';
+  }
+  for(const id of ALL_IDS){
+    const el=document.getElementById(id);
+    if(!el||el.value===''){
+      if(el)el.scrollIntoView({behavior:'smooth',block:'center'});
+      alert('Please rate all indicators.\nMissing: '+id);return;
+    }
+  }
+  const payload={
+    role:CURRENT_ROLE,
+    roleLabel:CURRENT_ROLE?ROLES[CURRENT_ROLE].label:'',
+    empName:document.getElementById('empName').value.trim(),
+    appraisalPeriod:document.getElementById('appraisalPeriod').value.trim(),
+    position:document.getElementById('position').value.trim(),
+    idNumber:document.getElementById('idNumber').value.trim(),
+    department:document.getElementById('department').value.trim(),
+    jobLevel:document.getElementById('jobLevel').value.trim(),
+    division:document.getElementById('division').value.trim(),
+    dateHired:document.getElementById('dateHired').value,
+    projectInvolvement:document.getElementById('projectInvolvement').value.trim(),
+    p1Score:document.getElementById('p1-score').textContent,
+    p2Score:document.getElementById('p2-score').textContent,
+    overallTotal:document.getElementById('ob-total').textContent,
+    overallBand:document.getElementById('ob-band').textContent,
+    sigSupervisor:document.getElementById('sigSupervisor').value.trim(),
+    submittedAt:new Date().toLocaleString('en-PH',{timeZone:'Asia/Manila',year:'numeric',month:'long',day:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit'}),
+    submittedTimestamp:new Date().toISOString(),
+  };
+  ALL_IDS.forEach(id=>{
+    payload[id]=document.getElementById(id).value;
+    const rem=document.getElementById('r_'+id);
+    payload['rem_'+id]=rem?rem.value.trim():'';
+  });
+  const btn=document.getElementById('submitBtn');
+  btn.textContent='Submitting…';btn.disabled=true;
+  fetch(APPS_SCRIPT_URL,{method:'POST',body:new URLSearchParams({data:JSON.stringify(payload)}),mode:'no-cors'})
+  .then(()=>{
+    document.getElementById('appraisalForm').style.display='none';
+    document.querySelector('.btn-row').style.display='none';
+    const n=document.getElementById('empName').value.trim();
+    document.getElementById('suc-title').textContent=(n?n+"'s ":"")+'Appraisal Submitted!';
+    const refCode='ICC-'+Date.now().toString(36).toUpperCase()+'-'+Math.random().toString(36).substr(2,4).toUpperCase();
+    document.getElementById('suc-ref-code').textContent=refCode;
+    document.getElementById('suc-meta').innerHTML=`<div class="suc-meta-row"><span>Submitted:</span><span>${payload.submittedAt}</span></div><div class="suc-meta-row"><span>Role:</span><span>${payload.roleLabel}</span></div><div class="suc-meta-row"><span>Period:</span><span>${payload.appraisalPeriod}</span></div><div class="suc-meta-row"><span>Overall Score:</span><span>${payload.overallTotal} — ${payload.overallBand}</span></div>`;
+    document.getElementById('success-wrap').style.display='block';
+    formDirty=false;
+    window.scrollTo({top:0,behavior:'smooth'});
+  })
+  .catch(err=>{btn.textContent='Submit Appraisal';btn.disabled=false;alert('Submission failed: '+err.message);});
+});
+
+// ── Progress Bar ──
+function updateProgress(){
+  if(!ALL_IDS.length) return;
+  const rated = ALL_IDS.filter(id=>{ const el=document.getElementById(id); return el&&el.value!==''; }).length;
+  const total = ALL_IDS.length;
+  const pct = Math.round((rated/total)*100);
+  const fill = document.getElementById('progress-bar-fill');
+  const label = document.getElementById('progress-bar-label');
+  if(fill) fill.style.width = pct+'%';
+  if(label) label.textContent = rated+' / '+total+' rated ('+pct+'%)';
+  if(fill){
+    if(pct===100) fill.style.background='#1A7A3C';
+    else if(pct>=50) fill.style.background='#D97706';
+    else fill.style.background='#CC0000';
+  }
+}
+
+// ── Save Draft ──
+function saveDraft(){
+  if(!CURRENT_ROLE){ alert('No form open.'); return; }
+  const draft = { role: CURRENT_ROLE, ts: new Date().toISOString(), fields:{} };
+  const fieldIds = ['empName','appraisalPeriod','position','idNumber','department','jobLevel','division','dateHired','projectInvolvement','sigEmployee','sigSupervisor'];
+  fieldIds.forEach(id=>{ const el=document.getElementById(id); if(el) draft.fields[id]=el.value; });
+  ALL_IDS.forEach(id=>{
+    const el=document.getElementById(id); if(el) draft.fields[id]=el.value;
+    const rem=document.getElementById('r_'+id); if(rem) draft.fields['r_'+id]=rem.value;
+  });
+  try {
+    localStorage.setItem('icc_appraisal_draft_'+CURRENT_ROLE, JSON.stringify(draft));
+    showToast('Draft saved successfully!');
+  } catch(e){ alert('Could not save draft: '+e.message); }
+}
+
+function loadDraft(roleKey){
+  try {
+    const raw = localStorage.getItem('icc_appraisal_draft_'+roleKey);
+    if(!raw) return;
+    const draft = JSON.parse(raw);
+    const ts = new Date(draft.ts).toLocaleString('en-PH',{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'});
+    if(!confirm('A saved draft from '+ts+' was found.\nRestore it?')) return;
+    // Wait for DOM to build then restore
+    setTimeout(()=>{
+      Object.entries(draft.fields).forEach(([id,val])=>{
+        const el=document.getElementById(id); if(el) el.value=val;
+        if(id.startsWith('p1_')||id.startsWith('p2_')){ const sel=document.getElementById(id); if(sel&&val) styleSelect(sel); }
+      });
+      updateScores();
+    }, 300);
+  } catch(e){ console.warn('Draft load failed:',e); }
+}
+
+// ── Toast notification ──
+function showToast(msg){
+  let t = document.getElementById('icc-toast');
+  if(!t){
+    t = document.createElement('div');
+    t.id = 'icc-toast';
+    document.body.appendChild(t);
+  }
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._timer);
+  t._timer = setTimeout(()=>t.classList.remove('show'), 2800);
+}
+
+// ── Unsaved changes guard ──
+let formDirty = false;
+document.addEventListener('change', function(e){
+  if(document.getElementById('form-wrap').style.display==='block') formDirty=true;
+});
+window.addEventListener('beforeunload', function(e){
+  if(formDirty && document.getElementById('appraisalForm').style.display!=='none'){
+    e.preventDefault(); e.returnValue='';
+  }
+});
+
+
+
+
+
+
+
+</script>
+</body>
+</html>
